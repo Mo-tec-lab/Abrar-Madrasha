@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="siteTitleTag">Abrar Madarasha — আবরার মাদ্রাসা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+  <!-- Sky-blue Touch/Pointer Glow -->
+  <div id="skyGlow" class="sky-glow"></div>
+
+  <!-- Top Admission & Notice Ticker -->
+  <div class="top-ticker">
+    <div class="container ticker-inner">
+      <span class="ticker-badge" data-editable-key="tickerBadge">Notice / নোটিশ</span>
+      <marquee id="topTickerText" behavior="scroll" direction="left" scrollamount="3">
+        Abrar Madarasha (আবরার মাদ্রাসা)-এ নূরানী, নাজেরা, হিফজ ও কিতাব বিভাগে Admission ও Digital Portal কার্যক্রম চলছে।
+      </marquee>
+    </div>
+  </div>
+
+  <!-- Navigation Bar (Clean, Single Logo Slot, No Empty Space) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand-box" onclick="returnToHome()">
+        <!-- AM সরিয়ে এখানেই একটু বড় ও স্পষ্ট LOGO স্লট বসানো হয়েছে -->
+        <div class="brand-logo-slot" title="Madrasa Logo">
+          <img id="brandLogoImg" src="" alt="Madrasa Logo" class="hidden" />
+          <span id="brandLogoPlaceholder">LOGO</span>
+        </div>
+        <div class="brand-text-wrap">
+          <h1 id="brandNameHeading">Abrar Madarasha (আবরার মাদ্রাসা)</h1>
+          <p id="brandSubHeading">Islamic &amp; Modern Education Digital Portal</p>
+        </div>
+      </div>
+
+      <div class="nav-right-cluster">
+        <button type="button" class="btn-lang-toggle" id="fullBanglaToggleBtn" onclick="toggleFullBanglaMode()">
+          🌐 সম্পূর্ণ বাংলায় দেখুন
+        </button>
+
+        <div class="portal-dropdown-wrap">
+          <button type="button" class="btn-primary" id="portalMenuBtn" onclick="togglePortalDropdown()" data-editable-key="portalBtnText">
+            Portal / পোর্টাল ▾
+          </button>
+          <div class="portal-options-dropdown hidden" id="portalOptionsBox">
+            <!-- নেভিগেশন লিংকগুলো পোর্টালের ভেতরে আনা হয়েছে -->
+            <a href="#homeSection" onclick="returnToHome(); togglePortalDropdown();" class="dropdown-nav-link" data-editable-key="navHome">🏠 Home / হোম</a>
+            <a href="#statsSection" onclick="returnToHome(); togglePortalDropdown();" class="dropdown-nav-link" data-editable-key="navStats">📊 Statistics / পরিসংখ্যান</a>
+            <a href="#teachersSection" onclick="returnToHome(); togglePortalDropdown();" class="dropdown-nav-link" data-editable-key="navTeachers">👨‍🏫 Teachers / শিক্ষকমণ্ডলী</a>
+            <a href="#footerLocationSection" onclick="returnToHome(); togglePortalDropdown();" class="dropdown-nav-link" data-editable-key="navLocation">📍 Location / ঠিকানা</a>
+            <div class="dropdown-divider"></div>
+            <button type="button" onclick="openPortalPage('login')" data-editable-key="menuStudent">🎓 Student Login / স্টুডেন্ট</button>
+            <button type="button" onclick="openPortalPage('teacher')" data-editable-key="menuTeacher">👨‍🏫 Teachers Login / শিক্ষক</button>
+            <button type="button" onclick="openPortalPage('authority')" data-editable-key="menuAuthority">🏛️ Authority Portal / অথরিটি পোর্টাল</button>
+            <button type="button" onclick="openPortalPage('syllabus')" data-editable-key="menuSyllabus">📘 Syllabus &amp; Routine / সিলেবাস</button>
+            <button type="button" onclick="openPortalPage('contact')" data-editable-key="menuContact">📞 Contact / যোগাযোগ</button>
+            <button type="button" onclick="openPortalPage('admin')">🔐 Admin Portal / অ্যাডমিন পোর্টাল</button>
+            <button type="button" onclick="toggleFullBanglaMode()" id="dropdownBanglaBtn">🌐 সম্পূর্ণ বাংলা মোড চালু করুন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HOMEPAGE VIEW ==================== -->
+  <main id="homepageView">
+    <!-- Hero Section (Default Navy Gradient + Optional Admin Gallery Background Overlay) -->
+    <section id="homeSection" class="hero-section">
+      <div class="hero-bg-overlay"></div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="pill-tag" id="heroPillTag">Abrar Madarasha • ডিজিটাল ক্যাম্পাস</span>
+          <h2 id="heroTitleText" class="headline-styled">নৈতিক চরিত্র, বিশুদ্ধ তিলাওয়াত ও Modern Knowledge-এ আলোকিত প্রজন্ম</h2>
+          <p id="heroDescText">
+            প্রতিটি Student ও Teacher-এর জন্য আলাদা Portal, ব্যক্তিগত Notice, Syllabus, Class Routine, Progress এবং Club ব্যবস্থাপনা।
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="openPortalPage('login')" data-editable-key="heroBtnStudent">Student Portal / স্টুডেন্ট</button>
+            <button type="button" class="btn-outline" onclick="openPortalPage('teacher')" data-editable-key="heroBtnTeacher">Teachers Portal / শিক্ষক</button>
+          </div>
+        </div>
+        <div class="hero-visual-card">
+          <div class="hero-badge-card">
+            <img id="heroShowcaseImg" src="" alt="Abrar Madarasha" class="hero-custom-img hidden" />
+            <h3 id="heroCardHeading" class="headline-styled">Education &amp; Discipline / শিক্ষা ও শৃঙ্খলা</h3>
+            <p id="heroCardSub">Noorani • Najera • Hifz • Kitab • General Section</p>
+            <div class="mini-metrics">
+              <div><strong id="metricStudents">100+</strong><span data-editable-key="metricStLabel">Student IDs</span></div>
+              <div><strong id="metricTeachers">20</strong><span data-editable-key="metricTchLabel">Teacher IDs</span></div>
+              <div><strong id="metricLiveVal">Live</strong><span data-editable-key="metricLiveLabel">Notice Update</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Statistics Table Section -->
+    <section id="statsSection" class="section-pad">
+      <div class="container">
+        <div class="section-head">
+          <h3 id="statsSectionHeading" class="headline-styled">Department Student Statistics / বিভাগভিত্তিক শিক্ষার্থী পরিসংখ্যান</h3>
+          <p id="statsSectionSub">আবরার মাদ্রাসার বিভিন্ন বিভাগের বর্তমান Student ও Class Schedule-এর সংক্ষিপ্ত চিত্র</p>
+        </div>
+        <div class="card table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-editable-key="thDept">Department / বিভাগ</th>
+                <th data-editable-key="thCount">Students / শিক্ষার্থী</th>
+                <th data-editable-key="thTime">Class Time / সময়</th>
+                <th data-editable-key="thStatus">Status / অবস্থা</th>
+              </tr>
+            </thead>
+            <tbody id="deptStatsBody">
+              <tr>
+                <td><strong>Noorani / নূরানী বিভাগ</strong></td>
+                <td>৩০ জন</td>
+                <td>সকাল ৮:৩০ – সকাল ৯:৩০</td>
+                <td><span class="badge-active">Active / চলমান</span></td>
+              </tr>
+              <tr>
+                <td><strong>Najera / নাজেরা বিভাগ</strong></td>
+                <td>২৫ জন</td>
+                <td>সকাল ৯:৩০ – সকাল ১০:৩০</td>
+                <td><span class="badge-active">Active / চলমান</span></td>
+              </tr>
+              <tr>
+                <td><strong>Hifzul Quran / হিফজ বিভাগ</strong></td>
+                <td>২৫ জন</td>
+                <td>সকাল ১০:৩০ – সকাল ১১:৪৫</td>
+                <td><span class="badge-active">Active / চলমান</span></td>
+              </tr>
+              <tr>
+                <td><strong>Kitab &amp; General / কিতাব ও সাধারণ</strong></td>
+                <td>২০ জন</td>
+                <td>সকাল ১১:৪৫ – দুপুর ১২:৪৫</td>
+                <td><span class="badge-active">Active / চলমান</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto-Scrolling Gallery Strip (2cm x 3cm, Left-to-Right Rotation) -->
+    <section id="galleryStripSection" class="gallery-strip-section hidden">
+      <div class="container">
+        <div class="gallery-marquee-wrap">
+          <div class="gallery-track-ltr" id="autoGalleryTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto-Scrolling Teachers Panel -->
+    <section id="teachersSection" class="section-pad alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <h3 id="teachersSectionHeading" class="headline-styled">Honourable Teachers / সম্মানিত শিক্ষকমণ্ডলী</h3>
+          <p id="teachersSectionSub">আবরার মাদ্রাসার নিবেদিতপ্রাণ শিক্ষকবৃন্দ</p>
+        </div>
+        <div class="marquee-wrap">
+          <div class="teachers-track" id="teachersTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Optional Homepage Custom Sections -->
+    <div id="dynamicHomeSectionsContainer"></div>
+    <div id="customHomepageExtensions"></div>
+  </main>
+
+  <!-- ==================== PORTAL PAGE VIEW ==================== -->
+  <section id="portalPageView" class="portal-page hidden">
+    <div class="container">
+      <div class="portal-topbar">
+        <button type="button" class="btn-outline" onclick="returnToHome()" data-editable-key="backHomeBtn">← Home / হোমপেজে ফিরুন</button>
+        <div class="portal-tabs" id="portalTabsContainer">
+          <button type="button" id="tab-login" class="portal-tab active" onclick="switchPortalTab('login')" data-editable-key="tabStudent">Student Login</button>
+          <button type="button" id="tab-teacher" class="portal-tab" onclick="switchPortalTab('teacher')" data-editable-key="tabTeacher">Teachers Login</button>
+          <button type="button" id="tab-authority" class="portal-tab" onclick="switchPortalTab('authority')" data-editable-key="tabAuthority">Authority Portal</button>
+          <button type="button" id="tab-syllabus" class="portal-tab" onclick="switchPortalTab('syllabus')" data-editable-key="tabSyllabus">Syllabus &amp; Routine</button>
+          <button type="button" id="tab-contact" class="portal-tab" onclick="switchPortalTab('contact')" data-editable-key="tabContact">Contact</button>
+          <button type="button" id="tab-admin" class="portal-tab" onclick="switchPortalTab('admin')">Admin Portal</button>
+        </div>
+      </div>
+
+      <!-- 1. Student Login & Personal Dashboard -->
+      <div id="portalSection-login" class="portal-panel">
+        <div id="loginBox" class="card portal-login-card zone-student-login">
+          <h3 class="headline-styled" data-editable-key="studentLoginTitle">Student Login Portal / স্টুডেন্ট লগইন</h3>
+          <p class="sub-text" data-editable-key="studentLoginSub">আপনাকে দেওয়া ৫ অক্ষরের ইউনিক User ID, Class/Section, নাম, রোল এবং ইমেইল দিয়ে লগইন করুন।</p>
+
+          <form id="studentLoginForm">
+            <label data-editable-key="lblStudentId">Unique User ID (৫ অক্ষর: A-Z, 0-9) *</label>
+            <input type="text" id="loginUserId" maxlength="5" placeholder="" required />
+
+            <label data-editable-key="lblStudentClass">Class &amp; Section / ক্লাস ও সেকশন *</label>
+            <input type="text" id="loginClassSection" placeholder="" required />
+
+            <label data-editable-key="lblStudentName">Full Name / শিক্ষার্থীর পূর্ণ নাম *</label>
+            <input type="text" id="loginName" placeholder="" required />
+
+            <label data-editable-key="lblStudentRoll">Roll Number / রোল নম্বর *</label>
+            <input type="text" id="loginRoll" placeholder="" required />
+
+            <label data-editable-key="lblStudentEmail">Email Address / ইমেইল ঠিকানা *</label>
+            <input type="email" id="loginEmail" placeholder="" required />
+
+            <button type="submit" class="btn-primary full-width" data-editable-key="btnStudentSubmit">Login / লগইন করুন</button>
+            <p id="loginStatusMsg" class="status-banner hidden"></p>
+          </form>
+        </div>
+
+        <div id="studentFullDashboardPage" class="zone-student-dash hidden"></div>
+      </div>
+
+      <!-- 2. Teacher Login & Personal Dashboard -->
+      <div id="portalSection-teacher" class="portal-panel zone-teacher-portal hidden">
+        <div id="teacherLoginCard" class="card portal-login-card">
+          <h3 class="headline-styled" data-editable-key="teacherLoginTitle">Teachers Login Portal / শিক্ষক লগইন</h3>
+          <p class="sub-text" data-editable-key="teacherLoginSub">আপনাকে দেওয়া নির্ধারিত ইউনিক ইউজারনেম, নাম এবং বিষয় দিয়ে লগইন করুন।</p>
+
+          <form id="teacherLoginForm">
+            <label data-editable-key="lblTeacherId">Unique Teacher ID / ইউনিক ইউজারনেম *</label>
+            <input type="text" id="teacherUsernameInput" placeholder="" required />
+
+            <label data-editable-key="lblTeacherName">Teacher Full Name / শিক্ষকের পূর্ণ নাম *</label>
+            <input type="text" id="teacherNameInput" placeholder="" required />
+
+            <label data-editable-key="lblTeacherSubject">Subject / বিষয় ও বিভাগ *</label>
+            <input type="text" id="teacherSubjectInput" placeholder="" required />
+
+            <button type="submit" class="btn-primary full-width" data-editable-key="btnTeacherSubmit">Login / লগইন করুন</button>
+            <p id="teacherStatusMsg" class="status-banner hidden"></p>
+          </form>
+        </div>
+
+        <div id="teacherDashboardView" class="hidden"></div>
+      </div>
+
+      <!-- 3. Authority Portal (30 Unique IDs + Dashboard) -->
+      <div id="portalSection-authority" class="portal-panel zone-authority-portal hidden">
+        <div id="authorityLoginCard" class="card portal-login-card">
+          <span class="pill-tag admin-room-badge">Authority Portal • অথরিটি পোর্টাল</span>
+          <h3 class="headline-styled" data-editable-key="authorityLoginTitle">Authority Login / অথরিটি লগইন</h3>
+          <p class="sub-text" data-editable-key="authorityLoginSub">ড্যাশবোর্ড দেখতে আপনার নির্ধারিত ইউনিক ইউজারনেম (AUTH-101 – AUTH-130) এবং পূর্ণ নাম দিন।</p>
+
+          <form id="authorityLoginForm">
+            <label data-editable-key="lblAuthorityId">Unique Authority Username / ইউনিক ইউজারনেম *</label>
+            <input type="text" id="authorityUsernameInput" placeholder="যেমন: AUTH-101" required />
+
+            <label data-editable-key="lblAuthorityName">Full Name / আপনার পূর্ণ নাম *</label>
+            <input type="text" id="authorityNameInput" placeholder="পূর্ণ নাম লিখুন" required />
+
+            <button type="submit" class="btn-primary full-width" data-editable-key="btnAuthoritySubmit">Login / লগইন করুন</button>
+            <p id="authorityStatusMsg" class="status-banner hidden"></p>
+          </form>
+        </div>
+
+        <div id="authorityDashboardView" class="hidden"></div>
+      </div>
+
+      <!-- 4. General Syllabus & Class Schedule -->
+      <div id="portalSection-syllabus" class="portal-panel hidden">
+        <div class="card">
+          <h3 class="headline-styled" data-editable-key="syllabusPageTitle">Department Syllabus &amp; Class Schedule / সিলেবাস ও সময়সূচি</h3>
+          <p class="sub-text" data-editable-key="syllabusPageSub">আবরার মাদ্রাসার সকল বিভাগের পাঠ্যক্রম ও নির্ধারিত সময়</p>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Department / বিভাগ</th>
+                  <th>Class Time / ক্লাসের সময়</th>
+                  <th>Syllabus / সিলেবাস</th>
+                </tr>
+              </thead>
+              <tbody id="generalSyllabusTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Contact & Institution Info -->
+      <div id="portalSection-contact" class="portal-panel hidden">
+        <div class="card">
+          <h3 id="contactHeadingText" class="headline-styled">Abrar Madarasha — Contact &amp; Location</h3>
+          <p class="sub-text" data-editable-key="contactSubText">Admission, Portal ID বা যেকোনো প্রয়োজনে অফিসের সাথে যোগাযোগ করুন।</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <strong>Location / ঠিকানা</strong>
+              <p id="contactAddressText">ঢাকা, বাংলাদেশ</p>
+            </div>
+            <div class="info-box">
+              <strong>Phone / যোগাযোগ নম্বর</strong>
+              <p id="contactPhoneText">+880 1XXX-XXXXXX</p>
+            </div>
+            <div class="info-box">
+              <strong>Email / ইমেইল</strong>
+              <p id="contactEmailText">info@abrarmadarasha.edu.bd</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Dedicated Admin Portal Room (2-Step Verification + Lockout + A-Z Editor) -->
+      <div id="portalSection-admin" class="portal-panel admin-portal-room hidden">
+        <div id="adminGateCard" class="card portal-login-card admin-auth-box">
+          <span class="pill-tag admin-room-badge">Admin Portal Room • অ্যাডমিন পোর্টাল</span>
+          <h3 class="headline-styled">২-ধাপ সুরক্ষিত অ্যাডমিন যাচাই</h3>
+          <p class="sub-text">অ্যাডমিন পোর্টালে ঢুকতে উভয় ধাপের গোপন কোড সঠিকভাবে দিন। ৩ বার ভুল করলে সাময়িক লক হবে।</p>
+          <form id="adminGateForm">
+            <label>ধাপ ১: অ্যাডমিন পিন *</label>
+            <input type="password" id="adminPinInput" placeholder="" required />
+
+            <label>ধাপ ২: মাস্টার সিকিউরিটি কী *</label>
+            <input type="password" id="adminMasterKeyInput" placeholder="" required />
+
+            <button type="submit" id="adminUnlockBtn" class="btn-primary full-width">যাচাই করে প্রবেশ করুন</button>
+            <p id="adminGateMsg" class="status-banner hidden"></p>
+          </form>
+        </div>
+
+        <div id="adminEditorWorkspace" class="hidden">
+          <div class="card flex-between mb-18">
+            <div>
+              <h3 class="headline-styled">Admin Portal — A-Z Live Website &amp; Portal Control</h3>
+              <p class="sub-text no-margin">কোড না ছুঁয়েই যেকোনো তথ্য, ছবি, লোগো, হিরো ব্যাকগ্রাউন্ড, গ্যালারি, অথরিটি ড্যাশবোর্ড, কালার, ফন্ট ও ইউজার আইডি পরিবর্তন করুন।</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="lockAdminPanel()">লক করুন</button>
+          </div>
+
+          <!-- A. Logo, Hero Card Image & Hero Background Image (Gallery) -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🖼️ ১. মাদ্রাসার লোগো, হিরো কার্ড ছবি ও হিরো ব্যাকগ্রাউন্ড ছবি</h4>
+            <div class="two-col-grid mb-12">
+              <div class="info-box">
+                <label class="bold-label">মাদ্রাসার লোগো (নামের বামে দেখাবে)</label>
+                <input type="file" id="adminLogoFileInput" accept="image/*" class="text-input mb-12" />
+                <div id="adminLogoPasteZone" tabindex="0" class="paste-drop-zone mb-12">
+                  কপি করা লোগো ছবি এখানে ক্লিক করে <strong>Ctrl+V / Paste</strong> করুন
+                </div>
+                <input type="text" id="adminLogoUrlInput" placeholder="অথবা লোগো ছবির লিংক (URL) দিন" class="text-input" />
+              </div>
+
+              <div class="info-box">
+                <label class="bold-label">হিরো কার্ডের ছবি</label>
+                <input type="file" id="editHeroFileInput" accept="image/*" class="text-input mb-12" />
+                <div id="adminHeroPasteZone" tabindex="0" class="paste-drop-zone mb-12">
+                  কপি করা হিরো ছবি এখানে ক্লিক করে <strong>Ctrl+V / Paste</strong> করুন
+                </div>
+                <input type="text" id="editHeroUrlInput" placeholder="অথবা হিরো ছবির লিংক (URL) দিন" class="text-input" />
+              </div>
+            </div>
+
+            <!-- Hero Section Background Gallery Upload -->
+            <div class="info-box mb-12">
+              <label class="bold-label">হোমপেজের এই লেখাটির পিছের অংশের ছবি সিলেক্ট করুন (গ্যালারি থেকে — নীল আভাসহ দেখাবে)</label>
+              <input type="file" id="adminHeroBgFileInput" accept="image/*" class="text-input mb-12" />
+              <div id="adminHeroBgPasteZone" tabindex="0" class="paste-drop-zone mb-12">
+                কপি করা ব্যাকগ্রাউন্ড ছবি এখানে ক্লিক করে <strong>Ctrl+V / Paste</strong> করুন
+              </div>
+              <input type="text" id="adminHeroBgUrlInput" placeholder="অথবা ব্যাকগ্রাউন্ড ছবির লিংক (URL) দিন" class="text-input mb-12" />
+              <button type="button" class="btn-outline" onclick="clearHeroBgImage()">ডিফল্ট গাঢ় নীল ব্যাকগ্রাউন্ডে ফিরুন</button>
+            </div>
+
+            <button type="button" class="btn-primary full-width" onclick="saveAdminImages()">লোগো, ছবি ও হিরো ব্যাকগ্রাউন্ড সেভ করুন</button>
+            <p id="adminImgSaveMsg" class="status-banner hidden"></p>
+          </div>
+
+          <!-- A2. Auto-Scrolling Gallery Strip (2-10 Photos, 2cm x 3cm, Left-to-Right) -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🎞️ ১.১ সম্মানিত শিক্ষকমণ্ডলীর উপরের অটো-স্ক্রলিং গ্যালারি (সর্বোচ্চ ১০টি ছবি)</h4>
+            <p class="sub-text">গ্যালারি থেকে একসাথে ২–১০টি ছবি সিলেক্ট করুন। প্রতিটি ছবি ২ সেমি × ৩ সেমি আকারে বাম থেকে ডান দিকে রোটেট হতে থাকবে।</p>
+            <input type="file" id="adminAutoGalleryFilesInput" accept="image/*" multiple class="file-picker-input mb-12" />
+            <div class="two-col-grid mb-12">
+              <button type="button" class="btn-primary full-width" onclick="saveAdminAutoGalleryImages()">গ্যালারিতে ছবিগুলো যুক্ত করুন</button>
+              <button type="button" class="btn-outline full-width" onclick="clearAdminAutoGalleryImages()">সব গ্যালারি ছবি মুছে ফেলুন</button>
+            </div>
+            <div id="adminAutoGalleryPreview" class="gallery-preview-grid"></div>
+            <p id="adminAutoGalleryMsg" class="status-banner hidden"></p>
+          </div>
+
+          <!-- A3. Pending Teacher Photo Approvals -->
+          <div class="card mb-20">
+            <div class="flex-between mb-12">
+              <h4 class="card-subtitle no-margin">✅ ১.২ শিক্ষকদের পাঠানো ছবির অ্যাপ্রুভাল লিস্ট</h4>
+              <button type="button" class="btn-outline" onclick="renderPendingTeacherPhotos()">রিফ্রেশ করুন</button>
+            </div>
+            <p class="sub-text">টিচার্স পোর্টাল থেকে শিক্ষকরা ছবি পাঠালে এখানে দেখাবে। অ্যাপ্রুভ করলে তবেই তা হোমপেজে শো করবে।</p>
+            <div id="adminPendingTeacherPhotosList">
+              <p class="sub-text no-margin">এখনও কোনো নতুন ছবি অ্যাপ্রুভালের জন্য অপেক্ষমাণ নেই।</p>
+            </div>
+          </div>
+
+          <!-- A4. Authority Portal Live Controller -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🏛️ ১.৩ Authority Portal (অথরিটি ড্যাশবোর্ড) কন্ট্রোল</h4>
+            <form id="adminAuthorityDataForm">
+              <label class="bold-label">অথরিটি নোটিশ (Notice)</label>
+              <textarea id="editAuthNoticeInput" rows="2" class="text-input mb-12" placeholder="অথরিটি ড্যাশবোর্ডের নোটিশ লিখুন..."></textarea>
+
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">মোট শিক্ষার্থী সংখ্যা (Total Students)</label>
+                  <input type="text" id="editAuthTotalStudentsInput" placeholder="যেমন: ১০০ জন" class="text-input" />
+                </div>
+                <div>
+                  <label class="bold-label">এই পর্যন্ত মোট খরচ (Total Expense)</label>
+                  <input type="text" id="editAuthTotalExpenseInput" placeholder="যেমন: ৪৫,৫০০ টাকা" class="text-input" />
+                </div>
+              </div>
+
+              <label class="bold-label">কোন ক্লাসে কতজন শিক্ষার্থী (প্রতি লাইনে ক্লাস | সংখ্যা)</label>
+              <textarea id="editAuthClassCountsInput" rows="4" class="text-input mb-12" placeholder="নূরানী বিভাগ | ৩০ জন&#10;নাজেরা বিভাগ | ২৫ জন&#10;হিফজ বিভাগ | ২৫ জন&#10;কিতাব ও সাধারণ বিভাগ | ২০ জন"></textarea>
+
+              <label class="bold-label">নতুন কাস্টম তথ্য / কার্ড যুক্ত করুন (প্রতি লাইনে শিরোনাম : বিবরণ — ঐচ্ছিক)</label>
+              <textarea id="editAuthCustomItemsInput" rows="3" class="text-input mb-12" placeholder="মাসিক আয় : ৫০,০০০ টাকা&#10;পরবর্তী মিটিং : ২৫ তারিখ সকাল ১০টা"></textarea>
+
+              <button type="submit" class="btn-primary full-width">অথরিটি ড্যাশবোর্ড আপডেট করুন</button>
+              <p id="adminAuthSaveMsg" class="status-banner hidden"></p>
+            </form>
+          </div>
+
+          <!-- B. Separate Fonts & Backgrounds -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🎨 ২. আলাদা আলাদা ফন্ট, কালার ও ব্যাকগ্রাউন্ড কাস্টমাইজার</h4>
+            <form id="adminThemeForm">
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">মূল থিম কালার (Navbar / Hero)</label>
+                  <input type="color" id="editPrimaryColorInput" value="#0a192f" class="color-picker-input" />
+                </div>
+                <div>
+                  <label class="bold-label">অ্যাক্সেন্ট / বাটন কালার</label>
+                  <input type="color" id="editAccentColorInput" value="#0284c7" class="color-picker-input" />
+                </div>
+                <div>
+                  <label class="bold-label">ওয়েবসাইট মূল ব্যাকগ্রাউন্ড কালার</label>
+                  <input type="color" id="editBgColorInput" value="#f8fafc" class="color-picker-input" />
+                </div>
+                <div>
+                  <label class="bold-label">সাধারণ ফন্ট স্টাইল</label>
+                  <select id="editFontFamilyInput" class="text-input">
+                    <option value="'Hind Siliguri', 'Plus Jakarta Sans', 'Inter', sans-serif">Hind Siliguri + Jakarta (Default)</option>
+                    <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Plus Jakarta Sans</option>
+                    <option value="'Inter', 'Hind Siliguri', sans-serif">Inter Clean</option>
+                    <option value="Georgia, 'Hind Siliguri', serif">Classic Serif</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col-grid mb-12">
+                <div class="info-box">
+                  <label class="bold-label">হেডলাইনের আলাদা ফন্ট</label>
+                  <select id="editHeadlineFontInput" class="text-input">
+                    <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Plus Jakarta Sans (Bold Headline)</option>
+                    <option value="'Hind Siliguri', 'Inter', sans-serif">Hind Siliguri</option>
+                    <option value="'Inter', sans-serif">Inter</option>
+                    <option value="Georgia, 'Hind Siliguri', serif">Classic Serif</option>
+                  </select>
+                </div>
+
+                <div class="info-box">
+                  <label class="bold-label">স্টুডেন্ট লগইন পেজের আলাদা ফন্ট ও ব্যাকগ্রাউন্ড</label>
+                  <select id="editStudentLoginFontInput" class="text-input mb-12">
+                    <option value="'Hind Siliguri', 'Inter', sans-serif">Hind Siliguri</option>
+                    <option value="'Inter', 'Hind Siliguri', sans-serif">Inter Clean</option>
+                    <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                    <option value="Georgia, 'Hind Siliguri', serif">Classic Serif</option>
+                  </select>
+                  <input type="color" id="editStudentLoginBgInput" value="#ffffff" class="color-picker-input" />
+                </div>
+
+                <div class="info-box">
+                  <label class="bold-label">স্টুডেন্ট লগইনের পরের (ড্যাশবোর্ড) আলাদা ফন্ট ও ব্যাকগ্রাউন্ড</label>
+                  <select id="editStudentDashFontInput" class="text-input mb-12">
+                    <option value="'Hind Siliguri', 'Plus Jakarta Sans', sans-serif">Hind Siliguri</option>
+                    <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Plus Jakarta Sans</option>
+                    <option value="'Inter', sans-serif">Inter Clean</option>
+                    <option value="Georgia, 'Hind Siliguri', serif">Classic Serif</option>
+                  </select>
+                  <input type="color" id="editStudentDashBgInput" value="#f0f9ff" class="color-picker-input" />
+                </div>
+
+                <div class="info-box">
+                  <label class="bold-label">টিচার পোর্টালের আলাদা ফন্ট ও ব্যাকগ্রাউন্ড</label>
+                  <select id="editTeacherPortalFontInput" class="text-input mb-12">
+                    <option value="'Hind Siliguri', 'Inter', sans-serif">Hind Siliguri</option>
+                    <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Plus Jakarta Sans</option>
+                    <option value="'Inter', sans-serif">Inter Clean</option>
+                    <option value="Georgia, 'Hind Siliguri', serif">Classic Serif</option>
+                  </select>
+                  <input type="color" id="editTeacherPortalBgInput" value="#f8fafc" class="color-picker-input" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary full-width">সব ফন্ট, কালার ও ব্যাকগ্রাউন্ড সেভ করুন</button>
+              <p id="adminThemeSaveMsg" class="status-banner hidden"></p>
+            </form>
+          </div>
+
+          <!-- C. Website Texts, Location, Contact & Copyright -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">✏️ ৩. ওয়েবসাইটের নাম, লেখা, লোকেশন, ইমেইল ও কপিরাইট এডিট</h4>
+            <form id="adminSiteInfoForm">
+              <label class="bold-label">প্রতিষ্ঠানের নাম</label>
+              <input type="text" id="editSiteNameInput" class="text-input mb-12" required />
+
+              <label class="bold-label">সাব-টাইটেল (নামের নিচে)</label>
+              <input type="text" id="editBrandSubInput" class="text-input mb-12" required />
+
+              <label class="bold-label">হিরো মূল শিরোনাম</label>
+              <input type="text" id="editHeroTitleInput" class="text-input mb-12" required />
+
+              <label class="bold-label">হিরো বিবরণ</label>
+              <input type="text" id="editHeroDescInput" class="text-input mb-12" required />
+
+              <label class="bold-label">টপ নোটিশ / টিকার বার্তা</label>
+              <input type="text" id="editTickerInput" class="text-input mb-12" required />
+
+              <label class="bold-label">টিচার ড্যাশবোর্ডে ছবি চাওয়ার লেখা</label>
+              <input type="text" id="editTeacherPhotoPromptInput" class="text-input mb-12" required />
+
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">লোকেশন / ঠিকানা</label>
+                  <input type="text" id="editAddressInput" class="text-input" required />
+                </div>
+                <div>
+                  <label class="bold-label">যোগাযোগ নম্বর</label>
+                  <input type="text" id="editPhoneInput" class="text-input" required />
+                </div>
+              </div>
+
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">ইমেইল অ্যাড্রেস</label>
+                  <input type="email" id="editEmailInput" class="text-input" required />
+                </div>
+                <div>
+                  <label class="bold-label">নিচের কপিরাইট লেখা</label>
+                  <input type="text" id="editCopyrightInput" class="text-input" required />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary full-width">সব লেখা, লোকেশন ও তথ্য সেভ করুন</button>
+              <p id="adminSiteSaveMsg" class="status-banner hidden"></p>
+            </form>
+          </div>
+
+          <!-- D. Any Element / Word Live Replacer -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🔤 ৪. ওয়েবসাইটের যেকোনো বাটন বা মেনুর লেখা বদলান</h4>
+            <div class="search-row mb-12">
+              <select id="editableKeySelect" class="flex-input" onchange="loadSelectedEditableText()">
+                <option value="navHome">মেনু: Home / হোম</option>
+                <option value="navStats">মেনু: Statistics / পরিসংখ্যান</option>
+                <option value="navTeachers">মেনু: Teachers / শিক্ষকমণ্ডলী</option>
+                <option value="navLocation">মেনু: Location / ঠিকানা</option>
+                <option value="portalBtnText">বাটন: Portal / পোর্টাল</option>
+                <option value="heroBtnStudent">হিরো বাটন: Student Portal</option>
+                <option value="heroBtnTeacher">হিরো বাটন: Teachers Portal</option>
+                <option value="studentLoginTitle">স্টুডেন্ট লগইন শিরোনাম</option>
+                <option value="teacherLoginTitle">টিচার লগইন শিরোনাম</option>
+                <option value="authorityLoginTitle">অথরিটি লগইন শিরোনাম</option>
+              </select>
+              <input type="text" id="editableKeyNewValue" placeholder="নতুন লেখা লিখুন" class="flex-input" />
+              <button type="button" class="btn-primary" onclick="saveSingleEditableText()">বদলান</button>
+            </div>
+            <p id="adminWordSaveMsg" class="status-banner hidden"></p>
+          </div>
+
+          <!-- E. Search & Edit Student / Teacher + Add/Change IDs -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">🔍 ৫. স্টুডেন্ট বা টিচারের ID সার্চ করে নোটিশ/তথ্য এডিট ও নতুন ID যোগ</h4>
+            <div class="search-row mb-12">
+              <select id="adminSearchRole" class="select-input">
+                <option value="student">স্টুডেন্ট (যেমন: K7L8M)</option>
+                <option value="teacher">শিক্ষক (যেমন: TCH01)</option>
+              </select>
+              <input type="text" id="adminSearchIdInput" placeholder="ID লিখুন" class="flex-input" />
+              <button type="button" class="btn-primary" onclick="searchTargetRecord()">সার্চ করুন</button>
+            </div>
+            <p id="adminSearchStatus" class="status-banner hidden"></p>
+
+            <div id="adminEditFormCard" class="info-box hidden mb-14">
+              <h4 id="editingTargetTitle" class="card-subtitle">তথ্য এডিট করুন</h4>
+              <form id="adminSaveRecordForm">
+                <label class="bold-label">নতুন ID / ইউজারনেম</label>
+                <input type="text" id="editNewTargetIdInput" class="text-input mb-12" required />
+
+                <label class="bold-label">ব্যক্তিগত নোটিশ / নির্দেশনা</label>
+                <input type="text" id="editNoticeInput" class="text-input mb-12" required />
+
+                <div id="adminTeacherExtraFields" class="hidden">
+                  <label class="bold-label">শিক্ষকের নাম</label>
+                  <input type="text" id="editTeacherDisplayName" class="text-input mb-12" />
+
+                  <label class="bold-label">শিক্ষকের বিষয় / বিভাগ</label>
+                  <input type="text" id="editTeacherDisplaySubject" class="text-input mb-12" />
+                </div>
+
+                <div id="adminStudentExtraFields">
+                  <label class="bold-label">সিলেবাস (কমা , দিয়ে আলাদা করে লিখুন)</label>
+                  <input type="text" id="editSyllabusInput" class="text-input mb-12" />
+
+                  <label class="bold-label">রুটিন (যেমন: সকাল ৮:৩০ - কুরআন ক্লাস | সকাল ১০:০০ - আরবি)</label>
+                  <input type="text" id="editRoutineInput" class="text-input mb-12" />
+
+                  <div class="two-col-grid mb-12">
+                    <div>
+                      <label class="bold-label">সিলেবাস প্রগ্রেস (%)</label>
+                      <input type="number" min="0" max="100" id="editSyllabusProgInput" class="text-input" />
+                    </div>
+                    <div>
+                      <label class="bold-label">উপস্থিতি প্রগ্রেস (%)</label>
+                      <input type="number" min="0" max="100" id="editAttendProgInput" class="text-input" />
+                    </div>
+                  </div>
+
+                  <label class="bold-label">ক্লাবসমূহ (কমা , দিয়ে আলাদা করে লিখুন)</label>
+                  <input type="text" id="editClubsInput" class="text-input mb-12" />
+
+                  <label class="bold-label">অর্জনসমূহ (কমা , দিয়ে আলাদা করে লিখুন)</label>
+                  <input type="text" id="editAchievementsInput" class="text-input mb-14" />
+                </div>
+
+                <button type="submit" class="btn-primary full-width">এই আইডির তথ্য সেভ করুন</button>
+                <p id="adminSaveMsg" class="status-banner hidden"></p>
+              </form>
+            </div>
+
+            <div class="info-box">
+              <label class="bold-label">নতুন স্টুডেন্ট, টিচার বা অথরিটি ID যোগ করুন</label>
+              <div class="search-row">
+                <select id="newIdRoleSelect" class="select-input">
+                  <option value="student">নতুন স্টুডেন্ট ID (৫ অক্ষর)</option>
+                  <option value="teacher">নতুন টিচার ID</option>
+                  <option value="authority">নতুন অথরিটি ID</option>
+                </select>
+                <input type="text" id="newCustomIdInput" placeholder="যেমন: X9Y8Z, TCH21 বা AUTH-131" class="flex-input" />
+                <button type="button" class="btn-outline" onclick="addNewApprovedId()">ID যুক্ত করুন</button>
+              </div>
+              <p id="adminAddIdMsg" class="status-banner hidden"></p>
+            </div>
+          </div>
+
+          <!-- F. Modular Portal / Page Builder -->
+          <div class="card mb-20">
+            <h4 class="card-subtitle">➕ ৬. নতুন পোর্টাল ট্যাব বা সেকশন তৈরি করুন (শুধু যে অংশ দেবেন সেটুকুই দেখাবে)</h4>
+            <form id="adminAddSectionForm">
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">কোথায় দেখাবে?</label>
+                  <select id="newSecLocation" class="text-input">
+                    <option value="portal">পোর্টাল মেনুতে নতুন ট্যাব হিসেবে (প্রস্তাবিত)</option>
+                    <option value="home">হোমপেজে নতুন সেকশন হিসেবে</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="bold-label">পোর্টাল বা সেকশনের শিরোনাম *</label>
+                  <input type="text" id="newSecTitle" placeholder="যেমন: আজকের রেজাল্ট / পাঞ্জাবি ও ভর্তি ফি" class="text-input" required />
+                </div>
+              </div>
+
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">এই পোর্টালের ব্যাকগ্রাউন্ড কালার (ঐচ্ছিক)</label>
+                  <input type="color" id="newSecBgColor" value="#ffffff" class="color-picker-input" />
+                </div>
+                <div>
+                  <label class="bold-label">এই পোর্টালের ফন্ট (ঐচ্ছিক)</label>
+                  <select id="newSecFont" class="text-input">
+                    <option value="">ডিফল্ট ফন্ট</option>
+                    <option value="'Hind Siliguri', 'Inter', sans-serif">Hind Siliguri</option>
+                    <option value="'Plus Jakarta Sans', 'Hind Siliguri', sans-serif">Plus Jakarta Sans</option>
+                    <option value="'Inter', sans-serif">Inter</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="bold-label">নোটিশ / বিবরণ / লেখা (খালি রাখলে দেখাবে না)</label>
+              <textarea id="newSecBody" rows="3" class="text-input mb-12" placeholder="যেমন: আজকের পরীক্ষার রেজাল্ট বা পাঞ্জাবি ও ভর্তি ফি সংক্রান্ত নোট..."></textarea>
+
+              <label class="bold-label">রেজাল্ট বা তথ্যের ছক (প্রতি লাইনে | দিয়ে কলাম আলাদা করুন — খালি রাখলে ছক দেখাবে না)</label>
+              <textarea id="newSecTableRows" rows="3" class="text-input mb-12" placeholder="রোল | নাম | ফলাফল&#10;101 | আব্দুল্লাহ | A+&#10;102 | ইউসুফ | A"></textarea>
+
+              <label class="bold-label">পরিসংখ্যান / স্ট্যাটিস্টিকস (খালি রাখলে দেখাবে না)</label>
+              <input type="text" id="newSecStats" placeholder="যেমন: মোট পরীক্ষার্থী : ৪০ | উত্তীর্ণ : ৩৮ | পাঞ্জাবি ফি : ৬৫০ টাকা" class="text-input mb-12" />
+
+              <div class="two-col-grid mb-12">
+                <div>
+                  <label class="bold-label">উপরে বা ভেতরের ছবি (ঐচ্ছিক — না দিলে দেখাবে না)</label>
+                  <input type="file" id="newSecImgFile" accept="image/*" class="text-input" />
+                </div>
+                <div>
+                  <label class="bold-label">নিচের দিকের ছবি (ঐচ্ছিক — না দিলে দেখাবে না)</label>
+                  <input type="file" id="newSecBottomImgFile" accept="image/*" class="text-input" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary full-width">নতুন পোর্টাল / সেকশন লাইভ যুক্ত করুন</button>
+              <p id="adminSecAddMsg" class="status-banner hidden"></p>
+            </form>
+            <div id="adminManagedSectionsList" class="mt-14"></div>
+          </div>
+
+          <!-- G. Login Activity Tracker -->
+          <div class="card">
+            <div class="flex-between mb-12">
+              <h4 class="card-subtitle no-margin">📋 ৭. লগইন হিস্ট্রি (কোন টিচার, স্টুডেন্ট ও অথরিটি লগইন করেছে)</h4>
+              <button type="button" class="btn-outline" onclick="renderAdminLoginLogs()">লিস্ট রিফ্রেশ করুন</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ধরন</th>
+                    <th>ID / ইউজারনেম</th>
+                    <th>নাম</th>
+                    <th>বিষয় / ক্লাস-রোল</th>
+                    <th>লগইন সময়</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLoginLogsBody">
+                  <tr><td colspan="5">এখনও কোনো লগইন রেকর্ড পাওয়া যায়নি।</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Custom Portal Panels Added via Admin -->
+      <div id="dynamicPortalPanelsContainer"></div>
+
+      <!-- Extension Slot for Future Code Additions -->
+      <div id="customPortalExtensions"></div>
+    </div>
+  </section>
+
+  <!-- Bottom Location, Contact, Email & Copyright Section -->
+  <footer id="footerLocationSection" class="footer-rich">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 id="footerBrandTitle" class="headline-styled">Abrar Madarasha (আবরার মাদ্রাসা)</h4>
+          <p id="footerTagline">নৈতিক শিক্ষা, বিশুদ্ধ কুরআন ও আধুনিক জ্ঞানচর্চার নির্ভরযোগ্য প্রতিষ্ঠান।</p>
+        </div>
+        <div>
+          <h5 data-editable-key="footerLocHeading">Location / ঠিকানা</h5>
+          <p id="footerAddressVal">ঢাকা, বাংলাদেশ</p>
+        </div>
+        <div>
+          <h5 data-editable-key="footerContactHeading">Contact &amp; Email / যোগাযোগ</h5>
+          <p id="footerPhoneVal">Phone: +880 1XXX-XXXXXX</p>
+          <p id="footerEmailVal">Email: info@abrarmadarasha.edu.bd</p>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <p id="footerCopyText">© Abrar Madarasha (আবরার মাদ্রাসা) — সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
