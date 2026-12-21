@@ -1869,4 +1869,6 @@ document.addEventListener('DOMContentLoaded', () => {
       glow.style.opacity = '0';
     });
   }
+  setupPortal2(data1);
+  setupPortal3(data2);
 });
