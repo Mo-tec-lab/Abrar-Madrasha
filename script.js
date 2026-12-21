@@ -1,10 +1,3 @@
-কোডটি সহজে কপির জন্য নিচে আলাদা করে দেওয়া হলো। এটি চেপে ধরে সিলেক্ট করে কপি করে নিন, তারপর গিটহাবে পেস্ট করে দিন:
-var e = document.createElement('script');
-e.src = 'https://cdn.jsdelivr.net/npm/eruda';
-document.head.appendChild(e);
-e.onload = function() { eruda.init(); };
-এরপর—
-
 // =====================================================================
 // 1. FIREBASE & MULTI-STEP ADMIN SECURITY CONFIG
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
