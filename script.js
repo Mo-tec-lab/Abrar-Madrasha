@@ -1,6 +1,7 @@
 // =====================================================================
 // 1. FIREBASE & MULTI-STEP ADMIN SECURITY CONFIG
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyAsAs4-hFXT776wA5M9f7NtstfQqKIxjFU",
   authDomain: "abrar-madrasha.firebaseapp.com",
@@ -9,6 +10,7 @@ const firebaseConfig = {
   messagingSenderId: "97967215986",
   appId: "1:97967215986:web:5bc2d86d53b81706b9f9eb",
   measurementId: "G-9EDGQY3Q2Q"
+    </script>
 };
   appId: "YOUR_APP_ID"
 };
