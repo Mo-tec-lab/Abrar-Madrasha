@@ -1,13 +1,15 @@
 // =====================================================================
 // 1. FIREBASE & MULTI-STEP ADMIN SECURITY CONFIG
-// =====================================================================
-const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyAsAs4-hFXT776wA5M9f7NtstfQqKIxjFU",
+  authDomain: "abrar-madrasha.firebaseapp.com",
+  projectId: "abrar-madrasha",
+  storageBucket: "abrar-madrasha.firebasestorage.app",
+  messagingSenderId: "97967215986",
+  appId: "1:97967215986:web:5bc2d86d53b81706b9f9eb",
+  measurementId: "G-9EDGQY3Q2Q"
+};
   appId: "YOUR_APP_ID"
 };
 
